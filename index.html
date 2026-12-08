@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AM Solution Manager</title>
+<style>
+:root{--gold:#d5ad61;--bg:#101010;--panel:#1b1b1b;--muted:#999;--white:#f5f2eb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{padding:25px 20px;border-bottom:1px solid #393329;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Georgia,serif;font-size:27px;color:var(--gold);letter-spacing:2px}
+.logo small{display:block;font:10px Arial;letter-spacing:4px;color:#ddd;margin-top:5px}
+main{padding:22px;max-width:1100px;margin:auto}
+h1{font-size:25px;font-weight:500}
+h2{font-size:17px;font-weight:500}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+.welcome{margin:25px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:var(--panel);border:1px solid #393329;border-radius:12px;padding:17px}
+.card p{color:var(--muted);font-size:13px;margin:0}
+.number{font-size:27px;color:var(--gold);margin-top:12px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:25px 0}
+nav button,.action{background:#24221e;border:1px solid #655333;color:var(--gold);padding:13px 7px;border-radius:8px;font-size:13px}
+button{cursor:pointer}
+button:hover{border-color:var(--gold)}
+.section{display:none;margin-top:25px}
+.section.active{display:block}
+input,textarea,select{width:100%;padding:13px;margin:7px 0 15px;background:#111;border:1px solid #514735;border-radius:7px;color:white;font-size:15px}
+label{font-size:13px;color:#c5b58f}
+.primary{background:var(--gold);color:#111;border:0;padding:13px 18px;border-radius:7px;font-weight:bold}
+.item{padding:13px 0;border-bottom:1px solid #38332a}
+.item strong{color:var(--gold)}
+.empty{color:var(--muted);font-size:14px;padding:15px 0}
+footer{text-align:center;color:#777;padding:35px;font-size:11px;letter-spacing:2px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}nav{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">AM SOLUTION<small>EXCELLENCE • QUALITÉ • SERVICE</small></div>
+<div class="gold">MANAGER</div>
+</header>
+<main>
+<div class="welcome">
+<p class="gold">ESPACE PROFESSIONNEL</p>
+<h1>Bienvenue chez AM Solution</h1>
+<p class="muted">Votre espace de gestion et de pilotage.</p>
+</div>
+
+<div class="grid">
+<div class="card"><p>CLIENTS</p><div class="number" id="clientsCount">0</div></div>
+<div class="card"><p>DEVIS</p><div class="number" id="quotesCount">0</div></div>
+<div class="card"><p>FACTURES</p><div class="number" id="invoicesCount">0</div></div>
+<div class="card"><p>INTERVENTIONS</p><div class="number" id="jobsCount">0</div></div>
+</div>
+
+<nav>
+<button onclick="show('home')">Accueil</button>
+<button onclick="show('clients')">Clients</button>
+<button onclick="show('quotes')">Devis</button>
+<button onclick="show('invoices')">Factures</button>
+<button onclick="show('jobs')">Interventions</button>
+</nav>
+
+<section id="home" class="section active">
+<h2>Vue d'ensemble</h2>
+<div class="card">
+<h2 class="gold">AM Solution Manager</h2>
+<p>Votre activité, centralisée dans un seul espace.</p>
+<p style="margin-top:20px">Électricité • Dépannage • Rénovation complète</p>
+</div>
+<h2>Dernières activités</h2>
+<div id="recent" class="empty">Aucune activité pour le moment.</div>
+</section>
+
+<section id="clients" class="section">
+<h2 class="gold">Gestion des clients</h2>
+<form onsubmit="add('clients',this);return false">
+<label>Nom du client</label><input required name="name" placeholder="Nom / Entreprise">
+<label>Téléphone</label><input name="phone" placeholder="06...">
+<label>Email</label><input name="email" type="email" placeholder="email@exemple.fr">
+<button class="primary">Ajouter le client</button>
+</form>
+<div id="clientsList"></div>
+</section>
+
+<section id="quotes" class="section">
+<h2 class="gold">Nouveau devis</h2>
+<form onsubmit="add('quotes',this);return false">
+<label>Client</label><input required name="name" placeholder="Nom du client">
+<label>Prestation</label><textarea required name="detail" placeholder="Description des travaux"></textarea>
+<label>Montant TTC (€)</label><input required name="price" type="number" min="0" step="0.01">
+<button class="primary">Enregistrer le devis</button>
+</form>
+<div id="quotesList"></div>
+</section>
+
+<section id="invoices" class="section">
+<h2 class="gold">Facturation</h2>
+<form onsubmit="add('invoices',this);return false">
+<label>Client</label><input required name="name" placeholder="Nom du client">
+<label>Description</label><textarea required name="detail" placeholder="Prestation réalisée"></textarea>
+<label>Montant TTC (€)</label><input required name="price" type="number" min="0" step="0.01">
+<button class="primary">Enregistrer la facture</button>
+</form>
+<div id="invoicesList"></div>
+</section>
+
+<section id="jobs" class="section">
+<h2 class="gold">Interventions</h2>
+<form onsubmit="add('jobs',this);return false">
+<label>Client / Site</label><input required name="name" placeholder="Nom du client">
+<label>Nature de l'intervention</label><textarea required name="detail" placeholder="Dépannage, maintenance, rénovation..."></textarea>
+<label>Date</label><input required name="date" type="date">
+<button class="primary">Ajouter l'intervention</button>
+</form>
+<div id="jobsList"></div>
+</section>
+</main>
+<footer>AM SOLUTION • GESTION PROFESSIONNELLE</footer>
+<script>
+const keys=['clients','quotes','invoices','jobs'];
+let data={};
+function load(){
+keys.forEach(k=>data[k]=JSON.parse(localStorage.getItem('am_'+k)||'[]'));
+render();
+}
+function save(k){localStorage.setItem('am_'+k,JSON.stringify(data[k]));}
+function show(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function add(k,form){
+const obj=Object.fromEntries(new FormData(form));
+obj.id=Date.now();
+obj.created=new Date().toLocaleDateString('fr-FR');
+data[k].unshift(obj);
+save(k);
+form.reset();
+render();
+alert('Enregistrement effectué !');
+}
+function render(){
+keys.forEach(k=>{
+document.getElementById(k+'Count').textContent=data[k].length;
+const list=document.getElementById(k+'List');
+list.innerHTML=data[k].map(x=>`
+<div class="item">
+<strong>${escapeHTML(x.name)}</strong>
+<p>${escapeHTML(x.detail||x.phone||'')}</p>
+${x.price!==undefined?'<p class="gold">'+Number(x.price).toFixed(2)+' € TTC</p>':''}
+${x.date?'<p>'+escapeHTML(x.date)+'</p>':''}
+<button class="action" onclick="removeItem('${k}',${x.id})">Supprimer</button>
+</div>`).join('')||'<p class="empty">Aucune donnée enregistrée.</p>';
+});
+document.getElementById('recent').innerHTML=keys.flatMap(k=>data[k].slice(0,2).map(x=>'<div class="item">'+escapeHTML(x.name)+' <span class="gold">• '+k+'</span></div>')).join('')||'Aucune activité pour le moment.';
+}
+function escapeHTML(s){
+return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function removeItem(k,id){
+if(!confirm('Supprimer cet élément ?'))return;
+data[k]=data[k].filter(x=>x.id!==id);
+save(k);render();
+}
+load();
+</script>
+</body>
+</html>
